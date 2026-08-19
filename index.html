@@ -1,0 +1,763 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WildWorld Zoo | Explore the Animal Kingdom</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f4f8f2;
+        color: #183b2a;
+    }
+
+    /* NAVBAR */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 18px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(10, 45, 28, 0.95);
+        backdrop-filter: blur(12px);
+    }
+
+    .logo {
+        font-size: 26px;
+        font-weight: 800;
+        color: #d8ff55;
+    }
+
+    .logo span {
+        color: white;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+    nav ul li a:hover {
+        color: #d8ff55;
+    }
+
+    /* HERO */
+    .hero {
+        min-height: 100vh;
+        padding: 150px 7% 80px;
+        display: flex;
+        align-items: center;
+        background:
+            linear-gradient(rgba(4,35,20,.68), rgba(4,35,20,.72)),
+            url("https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1800&q=85")
+            center/cover;
+        color: white;
+    }
+
+    .hero-content {
+        max-width: 720px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 7vw, 90px);
+        line-height: 1;
+        margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+        color: #d8ff55;
+    }
+
+    .hero p {
+        font-size: 20px;
+        line-height: 1.7;
+        color: #e5eee7;
+        margin-bottom: 35px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 15px 28px;
+        background: #d8ff55;
+        color: #173622;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 800;
+        transition: .3s;
+    }
+
+    .btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(216,255,85,.25);
+    }
+
+    /* SECTION */
+    section {
+        padding: 90px 7%;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .section-title small {
+        color: #5f9c3e;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+        font-size: 45px;
+        margin-top: 10px;
+    }
+
+    /* SEARCH */
+    .search-area {
+        max-width: 700px;
+        margin: 0 auto 40px;
+        display: flex;
+        gap: 10px;
+    }
+
+    .search-area input {
+        width: 100%;
+        padding: 16px 20px;
+        border: 2px solid #dbe8d9;
+        border-radius: 50px;
+        outline: none;
+        font-size: 16px;
+        background: white;
+    }
+
+    .filter-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 40px;
+    }
+
+    .filter-btn {
+        border: none;
+        padding: 11px 20px;
+        border-radius: 30px;
+        background: #e3eedf;
+        color: #285438;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+        background: #285438;
+        color: white;
+    }
+
+    /* ANIMAL GRID */
+    .animals-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .animal-card {
+        background: white;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(25,65,40,.08);
+        transition: .4s;
+    }
+
+    .animal-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 45px rgba(25,65,40,.16);
+    }
+
+    .animal-image {
+        height: 250px;
+        overflow: hidden;
+    }
+
+    .animal-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .5s;
+    }
+
+    .animal-card:hover img {
+        transform: scale(1.08);
+    }
+
+    .animal-info {
+        padding: 24px;
+    }
+
+    .animal-info h3 {
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+
+    .animal-info p {
+        color: #718076;
+        line-height: 1.6;
+    }
+
+    .tag {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 6px 12px;
+        background: #ecf8df;
+        color: #52842e;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    /* ABOUT */
+    .about {
+        background: #0b3522;
+        color: white;
+    }
+
+    .about-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+    }
+
+    .about-image img {
+        width: 100%;
+        border-radius: 25px;
+        height: 500px;
+        object-fit: cover;
+    }
+
+    .about-content small {
+        color: #d8ff55;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+    .about-content h2 {
+        font-size: 48px;
+        margin: 15px 0 20px;
+    }
+
+    .about-content p {
+        color: #c9d9ce;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    /* STATS */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 20px;
+        margin-top: 45px;
+    }
+
+    .stat {
+        background: rgba(255,255,255,.08);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+    }
+
+    .stat h3 {
+        font-size: 32px;
+        color: #d8ff55;
+    }
+
+    .stat p {
+        margin: 5px 0 0;
+    }
+
+    /* VISIT */
+    .visit {
+        background: #eaf3e7;
+    }
+
+    .visit-grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 25px;
+    }
+
+    .visit-card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+    }
+
+    .visit-icon {
+        font-size: 45px;
+        margin-bottom: 15px;
+    }
+
+    .visit-card h3 {
+        margin-bottom: 10px;
+    }
+
+    .visit-card p {
+        color: #6c786f;
+        line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+        background: #061f13;
+        color: white;
+        padding: 50px 7% 25px;
+        text-align: center;
+    }
+
+    footer .logo {
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    footer p {
+        color: #aebbb3;
+        margin-bottom: 25px;
+    }
+
+    .socials {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .socials a {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #163b28;
+        color: white;
+        text-decoration: none;
+    }
+
+    .copyright {
+        border-top: 1px solid #1b402c;
+        padding-top: 20px;
+        font-size: 14px;
+        color: #7f9185;
+    }
+
+    /* ANIMATION */
+    .reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition: .8s ease;
+    }
+
+    .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 900px) {
+        .animals-grid {
+            grid-template-columns: repeat(2,1fr);
+        }
+
+        .about-container {
+            grid-template-columns: 1fr;
+        }
+
+        .stats {
+            grid-template-columns: repeat(2,1fr);
+        }
+
+        .visit-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 650px) {
+        nav ul {
+            display: none;
+        }
+
+        .animals-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .hero {
+            padding-left: 6%;
+            padding-right: 6%;
+        }
+
+        section {
+            padding: 70px 6%;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+        }
+
+        .about-content h2 {
+            font-size: 38px;
+        }
+
+        .stats {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">🦁 Wild<span>World</span></div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#animals">Animals</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#visit">Visit</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+    <div class="hero-content reveal">
+        <h1>Discover the <span>Wild</span> Within.</h1>
+        <p>
+            Welcome to WildWorld Zoo — a place where you can explore
+            incredible animals, discover fascinating wildlife and learn
+            how we can protect our planet together.
+        </p>
+        <a href="#animals" class="btn">Explore Animals →</a>
+    </div>
+</header>
+
+<!-- ANIMALS -->
+<section id="animals">
+
+    <div class="section-title reveal">
+        <small>Meet Our Residents</small>
+        <h2>Explore the Animal Kingdom</h2>
+    </div>
+
+    <div class="search-area">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔎 Search animals..."
+        >
+    </div>
+
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="mammal">Mammals</button>
+        <button class="filter-btn" data-filter="bird">Birds</button>
+        <button class="filter-btn" data-filter="reptile">Reptiles</button>
+    </div>
+
+    <div class="animals-grid">
+
+        <article class="animal-card reveal" data-category="mammal">
+            <div class="animal-image">
+                <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=900&q=80" alt="Lion">
+            </div>
+            <div class="animal-info">
+                <h3>🦁 African Lion</h3>
+                <p>The powerful king of the savanna, known for its strength and social family groups.</p>
+                <span class="tag">Mammal</span>
+            </div>
+        </article>
+
+        <article class="animal-card reveal" data-category="mammal">
+            <div class="animal-image">
+                <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=900&q=80" alt="Elephant">
+            </div>
+            <div class="animal-info">
+                <h3>🐘 Elephant</h3>
+                <p>Intelligent giants famous for their remarkable memory, trunks and strong family bonds.</p>
+                <span class="tag">Mammal</span>
+            </div>
+        </article>
+
+        <article class="animal-card reveal" data-category="mammal">
+            <div class="animal-image">
+                <img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=900&q=80" alt="Tiger">
+            </div>
+            <div class="animal-info">
+                <h3>🐯 Bengal Tiger</h3>
+                <p>A magnificent striped predator that is one of the world's most iconic wild cats.</p>
+                <span class="tag">Mammal</span>
+            </div>
+        </article>
+
+        <article class="animal-card reveal" data-category="mammal">
+            <div class="animal-image">
+                <img src="https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=900&q=80" alt="Giraffe">
+            </div>
+            <div class="animal-info">
+                <h3>🦒 Giraffe</h3>
+                <p>The world's tallest land animal, easily recognized by its long neck and unique patterns.</p>
+                <span class="tag">Mammal</span>
+            </div>
+        </article>
+
+        <article class="animal-card reveal" data-category="bird">
+            <div class="animal-image">
+                <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80" alt="Parrot">
+            </div>
+            <div class="animal-info">
+                <h3>🦜 Tropical Parrot</h3>
+                <p>Colorful and intelligent birds known for their impressive communication abilities.</p>
+                <span class="tag">Bird</span>
+            </div>
+        </article>
+
+        <article class="animal-card reveal" data-category="reptile">
+            <div class="animal-image">
+                <img src="https://images.unsplash.com/photo-1504457047772-27faf1c00561?auto=format&fit=crop&w=900&q=80" alt="Crocodile">
+            </div>
+            <div class="animal-info">
+                <h3>🐊 Crocodile</h3>
+                <p>Ancient reptiles with powerful jaws that have survived for millions of years.</p>
+                <span class="tag">Reptile</span>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <div class="about-container">
+
+        <div class="about-image reveal">
+            <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=85" alt="Wildlife">
+        </div>
+
+        <div class="about-content reveal">
+            <small>ABOUT WILDWORLD</small>
+            <h2>More Than a Zoo.</h2>
+
+            <p>
+                WildWorld Zoo is dedicated to creating unforgettable
+                experiences while supporting wildlife conservation and
+                education.
+            </p>
+
+            <p>
+                Our habitats are designed to encourage natural behaviors,
+                giving visitors a closer look at the incredible diversity
+                of life on Earth.
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <h3>120+</h3>
+                    <p>Animal Species</p>
+                </div>
+
+                <div class="stat">
+                    <h3>45</h3>
+                    <p>Acres</p>
+                </div>
+
+                <div class="stat">
+                    <h3>25K+</h3>
+                    <p>Visitors</p>
+                </div>
+
+                <div class="stat">
+                    <h3>18</h3>
+                    <p>Years Caring</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+
+    <div class="section-title reveal">
+        <small>Plan Your Adventure</small>
+        <h2>Visit WildWorld</h2>
+    </div>
+
+    <div class="visit-grid">
+
+        <div class="visit-card reveal">
+            <div class="visit-icon">🕘</div>
+            <h3>Opening Hours</h3>
+            <p>
+                Monday – Sunday<br>
+                9:00 AM – 6:00 PM
+            </p>
+        </div>
+
+        <div class="visit-card reveal">
+            <div class="visit-icon">🎟️</div>
+            <h3>Tickets</h3>
+            <p>
+                Adults: ₹350<br>
+                Children: ₹200<br>
+                Under 5: Free
+            </p>
+        </div>
+
+        <div class="visit-card reveal">
+            <div class="visit-icon">📍</div>
+            <h3>Location</h3>
+            <p>
+                Green Valley Road<br>
+                Wildlife City<br>
+                Kerala, India
+            </p>
+        </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+        <a href="#" class="btn">Book Your Visit</a>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <span class="logo">🦁 WildWorld</span>
+
+    <p>
+        Explore. Learn. Protect.
+    </p>
+
+    <div class="socials">
+        <a href="#">f</a>
+        <a href="#">𝕏</a>
+        <a href="#">◎</a>
+        <a href="#">▶</a>
+    </div>
+
+    <div class="copyright">
+        © 2026 WildWorld Zoo. All Rights Reserved.
+    </div>
+
+</footer>
+
+<script>
+
+    /* SEARCH */
+    const searchInput = document.getElementById("searchInput");
+    const animalCards = document.querySelectorAll(".animal-card");
+
+    searchInput.addEventListener("input", function () {
+
+        const search = this.value.toLowerCase();
+
+        animalCards.forEach(card => {
+
+            const text = card.innerText.toLowerCase();
+
+            if (text.includes(search)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+    });
+
+    /* FILTER */
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            filterButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            const filter = button.dataset.filter;
+
+            animalCards.forEach(card => {
+
+                if (filter === "all" ||
+                    card.dataset.category === filter) {
+
+                    card.style.display = "block";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        });
+
+    });
+
+    /* SCROLL REVEAL */
+    const revealElements = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+
+        revealElements.forEach(element => {
+
+            const position = element.getBoundingClientRect().top;
+
+            if (position < window.innerHeight - 80) {
+                element.classList.add("show");
+            }
+
+        });
+
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+</script>
+
+</body>
+</html>
+```
